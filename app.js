@@ -81,7 +81,28 @@ function defaults() {
   $("advance").textContent =
     st === "summary" ? "まとめの回答を記録して、会議を完了する ✓" : "回答を記録して、次の依頼文を作る →";
 }
+$("copyFinal").onclick=async()=>{
+  try {await navigator.clipboard.writeText($("final").textContent);notify("結論をコピーしました。")}
+  catch {const range=document.createRange();range.selectNodeContents($("final"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);notify("選択した結論を手動でコピーしてください。")}
+};
+$("saveFinal").onclick=()=>download("結論-"+filename("txt"),$("final").textContent,"text/plain;charset=utf-8");
 function renderHistory() {
+  const choices=$("comparison");
+  choices.replaceChildren();
+  $("compareAnswers").hidden=state.history.length<2;
+  if(state.history.length>=2){
+    for(const i of [state.history.length-2,state.history.length-1]){
+      const col=document.createElement("div"),select=document.createElement("select"),text=document.createElement("pre");
+      col.style.minWidth="0";
+      text.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto";
+      select.setAttribute("aria-label",i===state.history.length-1?"比較する回答2":"比較する回答1");
+      select.style.maxWidth="100%";
+      state.history.forEach((h,j)=>select.add(new Option((j+1)+". "+h.ai+" ／ "+labels[h.stage],j)));
+      select.value=String(i);
+      select.onchange=()=>text.textContent=state.history[select.selectedIndex].answer;
+      select.onchange();col.append(select,text);choices.append(col);
+    }
+  }
   const box = $("history");
   box.replaceChildren();
   $("historyCount").textContent = state.history.length + "件";
@@ -330,6 +351,8 @@ $("new").onclick = () => {
   $("answer").value = "";
   $("outgoing").value = "";
   $("history").replaceChildren();
+  $("comparison").replaceChildren();
+  $("compareAnswers").hidden = true;
   $("setupForm").reset();
   $("advancedFields").hidden = true;
   setup(0);

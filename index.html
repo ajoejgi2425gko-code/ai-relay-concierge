@@ -164,6 +164,7 @@
             <h2>会議の記録 <span class="pill" id="historyCount">0件</span></h2>
             <button class="text-btn" id="undo">直前のステップに戻る</button>
           </div>
+          <details id="compareAnswers" hidden><summary>回答を選んで比較する</summary><div id="comparison" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px"></div></details>
           <div id="history"></div>
         </section>
         <button id="importBtn" class="outline">会議ファイルを読み込む</button
@@ -275,6 +276,7 @@
             最後の回答も記録しました。「会議記録」の「再開用に保存」で途中の依頼文や回答ごと残せます。
           </p>
           <pre id="final"></pre>
+          <button id="copyFinal" class="outline">結論だけコピー</button><button id="saveFinal" class="outline">結論だけテキスト保存</button>
           <button data-page="records" class="primary">記録を確認・保存</button
           ><button id="continue" class="primary">もう一度、別の視点で検討する</button>
         </section>
