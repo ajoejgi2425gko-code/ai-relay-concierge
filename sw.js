@@ -1,7 +1,7 @@
 "use strict";
 // Cache names include this app's scope. Never delete another GitHub Pages app's cache.
 const PREFIX = "ai-relay-pwa:" + encodeURIComponent(self.registration.scope) + ":";
-const CACHE = PREFIX + "v6-meeting-guide1-full1";
+const CACHE = PREFIX + "v6-meeting-guide1-full1-read2";
 const ASSETS = [
   "./meeting.jpg",
   "./host.png",

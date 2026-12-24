@@ -389,14 +389,14 @@ $("importFile").onchange = async () => {
   try {
     if (f.size > 25000000)
       throw Error("ファイルが大きすぎます。25MB以内の会議ファイルを選んでください。");
-    const d = validate(JSON.parse(await f.text()));
+    const d = validate(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await f.arrayBuffer())));
     if (d.draftNote !== undefined && (typeof d.draftNote !== "string" || d.draftNote.length > 1500))
       throw Error("追加指示の下書きが不正です。");
     if (d.draftNext !== undefined && !["critique", "improve", "summary"].includes(d.draftNext))
       throw Error("次のステップが不正です。");
     if (
       ((state && dirty) || pendingResume) &&
-      !confirm("現在の会議を、ファイルの内容に置き換えますか？")
+      !confirm("選択したファイル： " + f.name + "\n\n" + "現在の会議を、ファイルの内容に置き換えますか？")
     )
       return;
     state = d;
